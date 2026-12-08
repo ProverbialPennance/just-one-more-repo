@@ -73,9 +73,10 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: DeterminateSystems/nix-installer-action@v23
+      - uses: NixOS/nix-installer-action@v1.1.0
         with:
-          diagnostic-endpoint: ""
+          extra-conf: |
+            experimental-features = nix-command flakes
 
       - name: Configure git
         run: |
