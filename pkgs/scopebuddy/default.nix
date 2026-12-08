@@ -10,13 +10,13 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "scopebuddy";
-  version = "1.5.0";
+  version = "1.5.1";
 
   src = fetchFromGitHub {
     owner = "OpenGamingCollective";
     repo = "ScopeBuddy";
     rev = "${finalAttrs.version}";
-    sha256 = "sha256-Z4KE6Qs5dcNdoEra1sx69I8EsxztAeVNGgO0ltYz7r0=";
+    sha256 = "sha256-+O+DifgDFLg0OEJPdFb6EcgfGmQu/uDycNWsTzDm+pc=";
   };
 
   passthru.updateScript = generic-updater {};
