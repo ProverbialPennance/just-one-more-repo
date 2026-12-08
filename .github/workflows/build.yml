@@ -43,11 +43,10 @@ jobs:
         with:
           name: just-one-more-cache
           authToken: "${{ secrets.CACHIX_AUTH_TOKEN }}"
-      - if: env.BRANCH_NAME == 'main'
-        run: |
+      - run: |
           # build (main branch)
           set -euxo pipefail
-          om ci run .#packages --results=om.json -- --show-trace
+          om ci run .#packages --results=om.json -- --show-trace | xargs cachix push -j 2 -l 9 just-one-more-cache
 
           declare -A derivationArray=()
 
@@ -68,9 +67,3 @@ jobs:
           for key in "${!derivationArray[@]}"; do
             cachix pin -v just-one-more-cache "${{env.BRANCH_NAME}}-$triplet-$key" "${derivationArray[$key]}" --keep-revisions 1
           done
-      - if: env.BRANCH_NAME != 'main'
-        name: build (${{ github.head_ref || github.ref_name }})
-        run: |
-          # build ("${{ env.BRANCH_NAME }}" branch)
-          set -euxo pipefail
-          om ci run .#packages -- --show-trace --max-jobs 1 | xargs cachix push -j 2 -l 9 just-one-more-cache
