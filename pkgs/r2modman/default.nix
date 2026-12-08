@@ -3,7 +3,7 @@
   stdenv,
   copyDesktopItems,
   dart-sass,
-  electron,
+  electron_44,
   fetchFromGitHub,
   fetchPnpmDeps,
   makeDesktopItem,
@@ -89,7 +89,7 @@ in
         done
       )
 
-      makeWrapper '${lib.getExe electron}' "$out/bin/r2modman" \
+      makeWrapper '${lib.getExe electron_44}' "$out/bin/r2modman" \
         --inherit-argv0 \
         --add-flags "$out/share/r2modman" \
         --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
@@ -126,6 +126,6 @@ in
       #   huantian
       #   hythera
       # ];
-      inherit (electron.meta) platforms;
+      inherit (electron_44.meta) platforms;
     };
   })
