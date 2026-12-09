@@ -40,7 +40,7 @@ in
     passthru.updateScript = writeScript "update-xivlauncher-rb" ''
       #!/usr/bin/env nix-shell
       #!nix-shell -i bash -p nix-update
-      nix-update ${pname} --flake --version-regex '(?:v|rb-v|)(.*)(?:-.*|\+.*|)' --version=unstable
+      nix-update ${pname} --flake --version-regex '(?:v|rb-v)(.*)(?:-.*|\+.*|)' --version=unstable
     '';
 
     nativeBuildInputs = [
