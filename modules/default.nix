@@ -1,7 +1,6 @@
 {
   imports = [
     ./remote-play-whatever.nix
-    ./sm64coopdx.nix
     ./xivlauncher-rb.nix
     ./perfect-dark-git.nix
     ./dolphin-memory-engine.nix
