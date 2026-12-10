@@ -1,6 +1,6 @@
 final: prev: {
   remote-play-whatever = final.callPackage ./pkgs/RemotePlayWhatever {};
-  sm64coopdx = final.callPackage ./pkgs/sm64coopdx {};
+  sm64coopdx = final.lib.warn "[JOMR] [deprecated] pkg `sm64coopdx` will be removed after 2027-01-10T15:00:00Z+01:00" (final.callPackage ./pkgs/sm64coopdx {});
   xivlauncher-rb = final.callPackage ./pkgs/xivlauncher-rb {};
 
   perfect-dark-git = final.callPackage ./pkgs/perfect-dark-git {};
