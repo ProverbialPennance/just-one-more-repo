@@ -24,27 +24,26 @@ concurrency:
 jobs:
   build:
     name: Build
-    runs-on: [X64, Linux]
+    runs-on: [self-hosted, ubuntu-latest]
     env:
       BRANCH_NAME: ${{ github.head_ref || github.ref_name }}
 
     steps:
       - uses: actions/checkout@v7
-      - uses: DeterminateSystems/nix-installer-action@v23
+      - uses: NixOS/nix-installer-action@v1.1.0
         with:
-          diagnostic-endpoint: ""
           extra-conf: |
+            experimental-features = nix-command flakes
             trusted-public-keys = cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY= just-one-more-cache.cachix.org-1:4nShcKEgcUEVlJqKFrgDwoGfqLnw5KPG4UDTV02jnr4=
             substituters = https://cache.nixos.org/ https://just-one-more-cache.cachix.org/
       - uses: yaxitech/nix-install-pkgs-action@v7
         with:
-          packages: "nixpkgs#omnix, github:juspay/cachix-push"
+          packages: "nixpkgs#omnix, nixpkgs#gawk, github:juspay/cachix-push"
       - uses: cachix/cachix-action@v18
         with:
           name: just-one-more-cache
           authToken: "${{ secrets.CACHIX_AUTH_TOKEN }}"
       - run: |
-          # build (main branch)
           set -euxo pipefail
           om ci run .#packages --results=om.json -- --show-trace | xargs cachix push -j 2 -l 9 just-one-more-cache
 
