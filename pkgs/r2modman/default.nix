@@ -16,13 +16,13 @@
 in
   stdenv.mkDerivation (finalAttrs: {
     pname = "r2modman";
-    version = "3.2.21";
+    version = "3.2.22";
 
     src = fetchFromGitHub {
       owner = "ebkr";
       repo = "r2modmanPlus";
       tag = "v${finalAttrs.version}";
-      hash = "sha256-uWr/t8+Fo0fMIwbUUeZPmY7L1psqTjuf5bk2vnKxSs8=";
+      hash = "sha256-0ZYMISVAtGxlMhbmtAiR0cIu9f61kHimlfobC+xRNWY=";
     };
 
     pnpmDeps = fetchPnpmDeps {
