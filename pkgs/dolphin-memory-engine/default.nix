@@ -8,7 +8,7 @@
   copyDesktopItems,
   makeDesktopItem,
 }: let
-  tag = "2026.12.10";
+  tag = "2026.12.15";
 in
   stdenv.mkDerivation (
     finalAttrs: {
@@ -19,7 +19,7 @@ in
         owner = "aldelaro5";
         repo = "dolphin-memory-engine";
         tag = "${tag}";
-        hash = "sha256-f0Jz1IbuEAljo8H0OWnJ21KUBipbVewv2NbcMACbjCw=";
+        hash = "sha256-GGgqiTin6hovnx9fIqPxmLnRyWbR7DnhGCTuDYMytRE=";
         fetchSubmodules = true;
         deepClone = true;
         postFetch = ''
