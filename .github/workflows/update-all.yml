@@ -38,7 +38,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: NixOS/nix-installer-action@v1.1.0
+      - uses: NixOS/nix-installer-action@v1.1.1
         with:
           extra-conf: |
             experimental-features = nix-command flakes
@@ -75,7 +75,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: NixOS/nix-installer-action@v1.1.0
+      - uses: NixOS/nix-installer-action@v1.1.1
         with:
           extra-conf: |
             experimental-features = nix-command flakes
