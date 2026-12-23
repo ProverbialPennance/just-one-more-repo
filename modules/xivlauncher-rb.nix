@@ -4,7 +4,8 @@
   pkgs,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.programs.xivlauncher-rb;
 in {
   options.programs.xivlauncher-rb = {

@@ -4,7 +4,8 @@
   pkgs,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.programs.dolphin-memory-engine;
 in {
   options.programs.dolphin-memory-engine = {

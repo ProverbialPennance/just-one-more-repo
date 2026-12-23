@@ -31,7 +31,8 @@ assert releaseType
 == "alpha"
 || releaseType == "headless"
 || releaseType == "demo"
-|| releaseType == "expansion"; let
+|| releaseType == "expansion";
+let
   inherit (lib) importJSON;
 
   mods = args.mods or [];

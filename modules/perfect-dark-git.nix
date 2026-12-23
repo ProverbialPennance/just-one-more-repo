@@ -4,7 +4,8 @@
   pkgs,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.programs.perfect-dark-git;
 in {
   options.programs.perfect-dark-git = {
