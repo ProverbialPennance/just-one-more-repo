@@ -27,7 +27,8 @@
   experimental ? true, # true means to always use the latest branch
   ...
 } @ args:
-assert releaseType == "headless"; let
+assert releaseType == "headless";
+let
   inherit (lib) importJSON;
 
   mods = args.mods or [];

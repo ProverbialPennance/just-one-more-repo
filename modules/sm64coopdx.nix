@@ -4,7 +4,8 @@
   pkgs,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.programs.sm64coopdx;
 in {
   options.programs.sm64coopdx = {
