@@ -7,7 +7,7 @@
   protobuf,
   kdePackages,
 }: let
-  rev' = "76ad70f4cd7af270d95cf8e1d59d2811658bb1d4";
+  rev' = "2ea1ea387802ae259467f20377a2f3859eb57b61";
 in
   stdenv.mkDerivation (finalAttrs: {
     pname = "cockatrice";
@@ -17,7 +17,7 @@ in
       owner = "Cockatrice";
       repo = "Cockatrice";
       rev = "${rev'}";
-      sha256 = "sha256-8Lg9EpDjv5XPEMHEQe7UxW0UHRrFwRvbDTBiG4fsp4U=";
+      sha256 = "sha256-cvC609QdrG3jfgQi9gNRwseXPW2suSZTzkgn9zSCEDQ=";
     };
 
     passthru.updateScript = generic-updater {
