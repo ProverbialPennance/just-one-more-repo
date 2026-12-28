@@ -11,7 +11,7 @@
 in
   stdenv.mkDerivation (finalAttrs: {
     pname = "cockatrice";
-    version = "2026-12-21-Development-3.2.0-beta.8-unstable-2026-12-27";
+    version = "2026-12-28-Development-3.2.0-beta.9-unstable-2026-12-27";
 
     src = fetchFromGitHub {
       owner = "Cockatrice";
