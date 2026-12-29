@@ -16,20 +16,20 @@
 in
   stdenv.mkDerivation (finalAttrs: {
     pname = "r2modman";
-    version = "3.2.22";
+    version = "3.2.23";
 
     src = fetchFromGitHub {
       owner = "ebkr";
       repo = "r2modmanPlus";
       tag = "v${finalAttrs.version}";
-      hash = "sha256-0ZYMISVAtGxlMhbmtAiR0cIu9f61kHimlfobC+xRNWY=";
+      hash = "sha256-Zf5nxaTup6De2w0+bRH84Vqi4MncydYDL2le00oO6+c=";
     };
 
     pnpmDeps = fetchPnpmDeps {
       inherit (finalAttrs) pname version src;
       inherit pnpm;
       fetcherVersion = 4;
-      hash = "sha256-xfafdQkOTLHUPeFxKn3fujZrEmK+AJ2TN85eHAvilj8=";
+      hash = "sha256-i1fhyhEVShaQzEdcGX0chaFxZaZLsYblTP7vwwP6YhM=";
     };
 
     patches = [
