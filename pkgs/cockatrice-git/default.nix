@@ -7,17 +7,17 @@
   protobuf,
   kdePackages,
 }: let
-  rev' = "ef1c9a5e797cabeda0090c11b99f22f0e913f426";
+  rev' = "246521608b8161c499356ec5202c4024ca06a662";
 in
   stdenv.mkDerivation (finalAttrs: {
     pname = "cockatrice";
-    version = "2026-12-29-Development-3.2.0-beta.10-unstable-2026-12-30";
+    version = "2026-12-29-Development-3.2.0-beta.10-unstable-2027-01-01";
 
     src = fetchFromGitHub {
       owner = "Cockatrice";
       repo = "Cockatrice";
       rev = "${rev'}";
-      sha256 = "sha256-Mgjh3fJBt483/Bj/Yhnng+DI9BRm3YtU7Qjjmbu/TsA=";
+      sha256 = "sha256-kH9QNWV2kiQFhio/PDATijHzf/mFbsfRICNpL6H2rMg=";
     };
 
     passthru.updateScript = generic-updater {
