@@ -1,11 +1,11 @@
 diff --git a/RemotePlayWhatever/CMakeLists.txt b/RemotePlayWhatever/CMakeLists.txt
-index 22bbab3..a9b308c 100644
+index 6cbd1a7..ac64116 100644
 --- a/RemotePlayWhatever/CMakeLists.txt
 +++ b/RemotePlayWhatever/CMakeLists.txt
-@@ -93,16 +93,5 @@ if(${SYSTEM_OS} STREQUAL "Linux")
-     target_link_libraries(RemotePlayWhatever ${CMAKE_DL_LIBS})
-     set_target_properties(RemotePlayWhatever PROPERTIES OUTPUT_NAME "remoteplaywhatever")
-     install(TARGETS RemotePlayWhatever DESTINATION "bin")
+@@ -208,16 +208,5 @@ if(${SYSTEM_OS} STREQUAL "Linux")
+     # Menu entry and icon (also what the AppImage is made from).
+     install(FILES "remoteplaywhatever.desktop" DESTINATION "share/applications")
+     install(FILES "appicon.png" DESTINATION "share/icons/hicolor/256x256/apps" RENAME "remoteplaywhatever.png")
 -
 -    file(READ "/etc/issue" ISSUE)
 -    string(REGEX MATCH "Debian|Ubuntu" DISTRO ${ISSUE})

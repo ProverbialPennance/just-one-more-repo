@@ -5,7 +5,9 @@
   stdenv,
   fetchurl,
   cmake,
+  pkg-config,
   git,
+  glib,
   wxwidgets_3_2,
   imagemagick,
   makeDesktopItem,
@@ -35,11 +37,13 @@ in
 
     nativeBuildInputs = [
       cmake
+      pkg-config
       git
       imagemagick
     ];
 
     buildInputs = [
+      glib
       wxwidgets_3_2
     ];
 
